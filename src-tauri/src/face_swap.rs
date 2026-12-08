@@ -1227,7 +1227,7 @@ pub fn encode_base_patch(
         "height": h,
         "isSrgbEncoded": is_raw,
         "hdrScale": scale,
-        "primaries": crate::decode::image_loader::PATCH_PRIMARIES,
+        "primaries": crate::retouch::live::WORKING_PRIMARIES,
     }))
 }
 
