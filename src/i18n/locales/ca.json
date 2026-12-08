@@ -262,6 +262,8 @@
       },
       "roughness": "Rugositat",
       "roundness": "Rodonesa",
+      "oval": "Oval",
+      "ovalAngle": "Angle de l'oval",
       "size": "Mida",
       "spatial": "Espacial",
       "needsFootage": "Les capes d'ajust no tenen profunditat. Afegeix-ho al vídeo de sota.",
@@ -1663,6 +1665,7 @@
       "downloading": "S'està baixant {{status}}...",
       "importing": "S'estan important les imatges... ({{current}}/{{total}})",
       "indexing": "S'estan indexant les imatges... ({{current}}/{{total}})",
+      "loadingImages": "Carregant fotos...",
       "moment": "Això pot trigar un moment.",
       "processing": "S'estan processant les imatges..."
     },

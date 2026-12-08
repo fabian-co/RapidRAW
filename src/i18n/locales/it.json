@@ -262,6 +262,8 @@
       },
       "roughness": "Ruvidezza",
       "roundness": "Rotondità",
+      "oval": "Ovale",
+      "ovalAngle": "Angolo dell'ovale",
       "size": "Dimensione",
       "spatial": "Spaziale",
       "needsFootage": "I livelli di regolazione non hanno profondità. Aggiungilo invece al video sottostante.",
@@ -1663,6 +1665,7 @@
       "downloading": "Download in corso {{status}}...",
       "importing": "Importazione immagini... ({{current}}/{{total}})",
       "indexing": "Indicizzazione immagini... ({{current}}/{{total}})",
+      "loadingImages": "Caricamento foto...",
       "moment": "Questa operazione potrebbe richiedere un momento.",
       "processing": "Elaborazione immagini..."
     },

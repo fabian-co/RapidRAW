@@ -262,6 +262,8 @@
       },
       "roughness": "Drsnost",
       "roundness": "Kulatost",
+      "oval": "Ovál",
+      "ovalAngle": "Úhel oválu",
       "size": "Velikost",
       "spatial": "Prostorové",
       "needsFootage": "Vrstvy úprav nemají hloubku. Přidejte to raději k videu pod nimi.",
@@ -1721,6 +1723,7 @@
       "downloading": "Stahování {{status}}...",
       "importing": "Import snímků... ({{current}}/{{total}})",
       "indexing": "Indexují se snímky... ({{current}}/{{total}})",
+      "loadingImages": "Načítání fotografií...",
       "moment": "Může to chvíli trvat.",
       "processing": "Zpracování snímků..."
     },

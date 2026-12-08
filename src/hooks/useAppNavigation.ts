@@ -739,7 +739,9 @@ export function useAppNavigation({ clearThumbnailQueue, refs }: AppNavigationPro
       const pathToSelect = folderState?.currentFolderPath || rootFolders[0];
       const flagView: SourceView | null = isSourceView(folderState?.flagView) ? folderState.flagView : null;
 
-      setLibrary({ rootPaths: rootFolders });
+      // The library shows as soon as rootPaths is set, but the folder tree and the image list of a
+      // large folder can take a while: show it as loading instead of as an empty folder.
+      setLibrary({ rootPaths: rootFolders, isViewLoading: true });
 
       if (folderState?.expandedFolders) {
         const newExpandedFolders = new Set<string>(folderState.expandedFolders);
@@ -835,7 +837,7 @@ export function useAppNavigation({ clearThumbnailQueue, refs }: AppNavigationPro
       console.error('Failed to restore session:', err);
       toast.error('Failed to restore session. A folder may have been moved or deleted.');
       handleGoHome();
-      useLibraryStore.getState().setLibrary({ isTreeLoading: false });
+      useLibraryStore.getState().setLibrary({ isTreeLoading: false, isViewLoading: false });
     });
   };
 

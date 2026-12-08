@@ -262,6 +262,8 @@
       },
       "roughness": "Ruwheid",
       "roundness": "Rondheid",
+      "oval": "Ovaal",
+      "ovalAngle": "Ovaalhoek",
       "size": "Grootte",
       "spatial": "Ruimtelijk",
       "needsFootage": "Aanpassingslagen hebben geen diepte. Voeg dit toe aan de video eronder.",
@@ -1605,6 +1607,7 @@
       "downloading": "Downloaden {{status}}...",
       "importing": "Afbeeldingen importeren... ({{current}}/{{total}})",
       "indexing": "Afbeeldingen indexeren... ({{current}}/{{total}})",
+      "loadingImages": "Foto's laden...",
       "moment": "Dit kan even duren.",
       "processing": "Afbeeldingen verwerken..."
     },

@@ -262,6 +262,8 @@
       },
       "roughness": "Rugosidade",
       "roundness": "Arredondamento",
+      "oval": "Oval",
+      "ovalAngle": "Ângulo do oval",
       "size": "Tamanho",
       "spatial": "Espacial",
       "needsFootage": "As camadas de ajuste não têm profundidade. Adicione isto ao vídeo abaixo.",
@@ -1663,6 +1665,7 @@
       "downloading": "Baixando {{status}}...",
       "importing": "Importando imagens... ({{current}}/{{total}})",
       "indexing": "Indexando imagens... ({{current}}/{{total}})",
+      "loadingImages": "Carregando fotos...",
       "moment": "Isso pode levar um momento.",
       "processing": "Processando imagens..."
     },

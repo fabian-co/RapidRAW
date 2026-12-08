@@ -262,6 +262,8 @@
       },
       "roughness": "Szorstkość",
       "roundness": "Zaokrąglenie",
+      "oval": "Owal",
+      "ovalAngle": "Kąt owalu",
       "size": "Rozmiar",
       "spatial": "Przestrzenne",
       "needsFootage": "Warstwy dopasowania nie mają głębi. Dodaj to do wideo poniżej.",
@@ -1721,6 +1723,7 @@
       "downloading": "Pobieranie {{status}}...",
       "importing": "Importowanie obrazów... ({{current}}/{{total}})",
       "indexing": "Indeksowanie obrazów... ({{current}}/{{total}})",
+      "loadingImages": "Wczytywanie zdjęć...",
       "moment": "Może to chwilę potrwać.",
       "processing": "Przetwarzanie obrazów..."
     },

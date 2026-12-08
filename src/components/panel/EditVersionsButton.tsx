@@ -1,5 +1,6 @@
 import { memo, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 import clsx from 'clsx';
 import { Circle, CircleDot, Columns2, CopyPlus, Eye, Image as ImageIcon, ImagePlus, Plus, Trash2 } from 'lucide-react';
 import { useContextMenu } from '../../context/ContextMenuContext';
@@ -32,12 +33,28 @@ function VersionNumber({ index }: { index: number }) {
   );
 }
 
+/** Asks before deleting version `index` for good; the modal offers Delete and Cancel. */
+const confirmDeleteVersion = (t: TFunction, index: number) =>
+  useUIStore.getState().setUI({
+    confirmModalState: {
+      confirmText: t('editor.versions.deleteConfirm'),
+      confirmVariant: 'destructive',
+      isOpen: true,
+      message: t('editor.versions.deleteMessage', { number: index + 1 }),
+      onConfirm: () => changeEditVersion({ kind: 'delete', index }),
+      title: t('editor.versions.deleteTitle'),
+    },
+  });
+
 interface VersionRowProps {
   hideContextMenu(): void;
   index: number;
 }
 
-/** One version in the menu: a click selects it and closes the menu, a double click renames it in place. */
+/**
+ * One version in the menu: a click selects it and closes the menu, a double click renames it in place,
+ * and the trash icon on the right deletes it after a confirmation.
+ */
 function VersionRow({ hideContextMenu, index }: VersionRowProps) {
   const { t } = useTranslation();
   const editVersions = useEditorStore((s) => (s.editVersions?.path === s.selectedImage?.path ? s.editVersions : null));
@@ -50,6 +67,7 @@ function VersionRow({ hideContextMenu, index }: VersionRowProps) {
   const isActive = (editVersions?.active ?? 0) === index;
   const Icon = isActive ? CircleDot : Circle;
   const name = versionName(editVersions, index);
+  const canDelete = (editVersions?.versions.length ?? 1) > 1;
 
   const finish = (value: string | null) => {
     if (isClosed.current) return;
@@ -88,27 +106,44 @@ function VersionRow({ hideContextMenu, index }: VersionRowProps) {
   }
 
   return (
-    <button
-      className="w-full text-left px-3 py-2 text-sm rounded-md flex items-center gap-3 text-text-primary hover:bg-menu-hover transition-colors duration-150"
-      data-tooltip={t('editor.versions.renameHint')}
-      role="menuitem"
-      onClick={() => {
-        window.clearTimeout(clickTimer.current);
-        clickTimer.current = window.setTimeout(() => {
-          hideContextMenu();
-          if (!isActive) changeEditVersion({ kind: 'select', index });
-        }, DOUBLE_CLICK_MS);
-      }}
-      onDoubleClick={() => {
-        window.clearTimeout(clickTimer.current);
-        isClosed.current = false;
-        setIsEditing(true);
-      }}
-    >
-      <Icon size={16} className="shrink-0" />
-      <VersionNumber index={index} />
-      <span className="truncate">{name}</span>
-    </button>
+    <div className="flex items-center rounded-md text-text-primary hover:bg-menu-hover transition-colors duration-150">
+      <button
+        className="flex-1 min-w-0 text-left px-3 py-2 text-sm flex items-center gap-3"
+        data-tooltip={t('editor.versions.renameHint')}
+        role="menuitem"
+        onClick={() => {
+          window.clearTimeout(clickTimer.current);
+          clickTimer.current = window.setTimeout(() => {
+            hideContextMenu();
+            if (!isActive) changeEditVersion({ kind: 'select', index });
+          }, DOUBLE_CLICK_MS);
+        }}
+        onDoubleClick={() => {
+          window.clearTimeout(clickTimer.current);
+          isClosed.current = false;
+          setIsEditing(true);
+        }}
+      >
+        <Icon size={16} className="shrink-0" />
+        <VersionNumber index={index} />
+        <span className="truncate">{name}</span>
+      </button>
+      {canDelete && (
+        <button
+          aria-label={t('editor.versions.delete', { number: index + 1 })}
+          className="shrink-0 mr-1 p-1.5 rounded-sm text-text-secondary hover:text-red-400 hover:bg-red-500/20 transition-colors duration-150"
+          data-tooltip={t('editor.versions.delete', { number: index + 1 })}
+          onClick={() => {
+            window.clearTimeout(clickTimer.current);
+            hideContextMenu();
+            confirmDeleteVersion(t, index);
+          }}
+          onDoubleClick={(e) => e.stopPropagation()}
+        >
+          <Trash2 size={14} />
+        </button>
+      )}
+    </div>
   );
 }
 
@@ -133,18 +168,6 @@ function EditVersionsButton() {
 
   const active = editVersions?.active ?? 0;
   const count = editVersions?.versions.length ?? 1;
-
-  const confirmDelete = () =>
-    useUIStore.getState().setUI({
-      confirmModalState: {
-        confirmText: t('editor.versions.deleteConfirm'),
-        confirmVariant: 'destructive',
-        isOpen: true,
-        message: t('editor.versions.deleteMessage', { number: active + 1 }),
-        onConfirm: () => changeEditVersion({ kind: 'delete', index: active }),
-        title: t('editor.versions.deleteTitle'),
-      },
-    });
 
   const openMenu = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
@@ -193,7 +216,7 @@ function EditVersionsButton() {
         icon: Trash2,
         isDestructive: true,
         disabled: count < 2,
-        onClick: confirmDelete,
+        onClick: () => confirmDeleteVersion(t, active),
       },
     ];
     showContextMenu(rect.left, rect.bottom, options);

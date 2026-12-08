@@ -160,6 +160,27 @@ function ThumbnailProgressCount() {
   );
 }
 
+// Shown while a folder's image list is being read. It fades in after a short delay so a quick
+// folder switch does not flash it.
+function LibraryLoadingState({ onContextMenu }: { onContextMenu(event: React.MouseEvent): void }) {
+  const { t } = useTranslation();
+  return (
+    <motion.div
+      className="flex-1 flex flex-col items-center justify-center"
+      onContextMenu={onContextMenu}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ delay: 0.25, duration: 0.3 }}
+    >
+      <Loader2 className="h-12 w-12 text-secondary animate-spin mb-4" />
+      <Text variant={TextVariants.heading} color={TextColors.secondary}>
+        {t('library.status.loadingImages')}
+      </Text>
+      <Text className="mt-2">{t('library.status.moment')}</Text>
+    </motion.div>
+  );
+}
+
 export default function MainLibrary(props: MainLibraryProps) {
   const { t } = useTranslation();
   const settingsShortcut = useShortcut('open_settings');
@@ -686,12 +707,8 @@ export default function MainLibrary(props: MainLibraryProps) {
           </Text>
           <Text className="mt-2">{t('library.status.moment')}</Text>
         </div>
-      ) : flagView && isViewLoading ? (
-        <div className="flex-1 flex items-center justify-center" onContextMenu={props.onEmptyAreaContextMenu}>
-          <Loader2 className="h-12 w-12 text-secondary animate-spin" />
-        </div>
-      ) : props.isLoading ? (
-        <div className="flex-1" onContextMenu={props.onEmptyAreaContextMenu} />
+      ) : isViewLoading ? (
+        <LibraryLoadingState onContextMenu={props.onEmptyAreaContextMenu} />
       ) : searchCriteria.tags.length > 0 || searchCriteria.text ? (
         <div
           className="flex-1 flex flex-col items-center justify-center text-text-secondary text-center"

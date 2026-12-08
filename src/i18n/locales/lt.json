@@ -261,6 +261,8 @@
       },
       "roughness": "Šiurkštumas",
       "roundness": "Apvalumas",
+      "oval": "Ovalas",
+      "ovalAngle": "Ovalo kampas",
       "size": "Dydis",
       "spatial": "Erdvinis",
       "needsFootage": "Koregavimo sluoksniai neturi gylio. Pridėkite tai prie vaizdo įrašo apačioje.",
@@ -1712,6 +1714,7 @@
       "downloading": "Atsisiunčiama {{status}}...",
       "importing": "Importuojamos nuotraukos... ({{current}}/{{total}})",
       "indexing": "Indeksuojamos nuotraukos... ({{current}}/{{total}})",
+      "loadingImages": "Įkeliamos nuotraukos...",
       "moment": "Tai gali šiek tiek užtrukti.",
       "processing": "Apdorojamos nuotraukos..."
     },

@@ -262,6 +262,8 @@
       },
       "roughness": "粗さ",
       "roundness": "丸み",
+      "oval": "楕円",
+      "ovalAngle": "楕円の角度",
       "size": "サイズ",
       "spatial": "空間",
       "needsFootage": "調整レイヤーには奥行きがありません。下の動画に適用してください。",
@@ -1605,6 +1607,7 @@
       "downloading": "{{status}}をダウンロード中...",
       "importing": "画像をインポート中... ({{current}}/{{total}})",
       "indexing": "画像をインデックス中... ({{current}}/{{total}})",
+      "loadingImages": "写真を読み込み中...",
       "moment": "これにはしばらく時間がかかる場合があります。",
       "processing": "画像を処理中..."
     },

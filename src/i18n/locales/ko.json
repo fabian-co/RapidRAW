@@ -262,6 +262,8 @@
       },
       "roughness": "거칠기",
       "roundness": "둥글기",
+      "oval": "타원",
+      "ovalAngle": "타원 각도",
       "size": "크기",
       "spatial": "공간",
       "needsFootage": "조정 레이어에는 깊이가 없습니다. 아래 동영상에 대신 추가하세요.",
@@ -1605,6 +1607,7 @@
       "downloading": "{{status}} 다운로드 중...",
       "importing": "이미지 가져오는 중... ({{current}}/{{total}})",
       "indexing": "이미지 색인 중... ({{current}}/{{total}})",
+      "loadingImages": "사진 불러오는 중...",
       "moment": "잠시 시간이 걸릴 수 있습니다.",
       "processing": "이미지 처리 중..."
     },
